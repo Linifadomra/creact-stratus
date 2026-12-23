@@ -81,12 +81,12 @@ namespace creact {
             {std::as_bytes(std::span(kUnitQuadVertices)), stratus::BufferUsage::Vertex});
         quadIndices_ = device.createBuffer(
             {std::as_bytes(std::span(kUnitQuadIndices)), stratus::BufferUsage::Index});
-        linear_ = device.createSampler({.filter = stratus::Filter::Linear,
-                                        .address = stratus::AddressMode::ClampToEdge,
-                                        .mipFilter = stratus::Filter::Nearest});
-        nearest_ = device.createSampler({.filter = stratus::Filter::Nearest,
-                                         .address = stratus::AddressMode::ClampToEdge,
+        linear_ = device.createSampler({.minFilter = stratus::Filter::Linear,
+                                         .magFilter = stratus::Filter::Linear,
                                          .mipFilter = stratus::Filter::Nearest});
+        nearest_ = device.createSampler({.minFilter = stratus::Filter::Nearest,
+                                          .magFilter = stratus::Filter::Nearest,
+                                          .mipFilter = stratus::Filter::Nearest});
         if (!quadVertices_ || !quadIndices_ || !linear_ || !nearest_) {
             if (error) *error = "stratus: could not create the quad buffers or samplers";
             destroy();
